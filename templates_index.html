@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>أداة Abdulmalik لتحليل الأسهم</title>
+    <style>
+        body { font-family: Arial; direction: rtl; background-color: #f5f5f5; padding: 20px; }
+        h1 { color: #2E86C1; }
+        table, th, td { border: 1px solid #ccc; border-collapse: collapse; padding: 8px; }
+        table { width: 100%; margin-top: 20px; background-color: #fff; }
+        input[type=text] { width: 300px; padding: 8px; }
+        input[type=submit] { padding: 8px 16px; background-color: #2E86C1; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>🔍 أداة Abdulmalik لتحليل الأسهم</h1>
+    <form method="post">
+        <label for="symbol">أدخل رمز السهم (مثال: AAPL):</label>
+        <input type="text" name="symbol" required>
+        <input type="submit" value="تحليل">
+    </form>
+    {% if error %}
+        <p style="color: red;">حدث خطأ: {{ error }}</p>
+    {% endif %}
+    {% if data %}
+        <h2>البيانات الأخيرة لـ {{ symbol }}</h2>
+        <table>
+            <tr><th>التاريخ</th><th>الإغلاق</th><th>RSI</th><th>MACD</th></tr>
+            {% for row in data.values.tolist() %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ "%.2f"|format(row[1]) }}</td>
+                    <td>{{ "%.2f"|format(row[2]) }}</td>
+                    <td>{{ "%.2f"|format(row[3]) }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
